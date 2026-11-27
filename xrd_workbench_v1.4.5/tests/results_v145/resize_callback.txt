@@ -1,0 +1,2 @@
+PASS: v145 normal graph callbacks preserve the point distance after resizing
+UPDATE_SAVED_RTE  0

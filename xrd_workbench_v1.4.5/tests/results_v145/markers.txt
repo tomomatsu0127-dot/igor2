@@ -1,0 +1,16 @@
+PASS: v145 new plot starts with a 6 pt marker offset
+PASS: v145 default validates finite distances from 0 to 72 pt
+PASS: v145 new draft loads the Experiment default
+PASS: v145 phase markers are displaced 9 physical points
+PASS: v145 marker wave retains the original peak height
+PASS: v145 plot setting updates an existing figure
+PASS: v145 intensity limits retain the requested physical distance
+PASS: v145 changing plot height retains the requested physical distance
+PASS: v145 zero restores the original marker position
+PASS: v145 logarithmic intensity retains the physical offset
+PASS: v145 reversed intensity axis still moves markers upward
+PASS: v145 synchronization retains marker offset and native edits
+PASS: v145 native recreation retains the physical offset
+PASS: v145 source intensity peaks and assignments remain identical
+PASS: v145 older saved plots load with a zero offset
+V145 FAILURES  0
