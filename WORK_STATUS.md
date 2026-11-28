@@ -1,3 +1,10 @@
+# 旧版整理 — 2026-11-28 JST
+
+Branch codex/cleanup-mh-old-20261128。現行MH VSM Analyzer v2.5.0。
+- 利用者の依頼で旧版リリースとbaseline_v2.1.2をチェックアウトから削除。旧ソースは整理前のcodex/mh-v2.5.0のGit履歴に保持。
+- Desktopの現行QS-MH.pxpとv2.5.0のIPFはSHA-256一致。旧版整理後にコピーから別Igor 9.05で再読込し、HMH_OpenPanelがRTE0。
+- XRDを含む整理全体は158件をごみ箱へ移動。記録はDesktop/Igor2_XRD/旧版整理記録_20261128.md。
+
 # WORK_STATUS
 
 2026-11-09 JST / MH VSM Analyzer v2.5.0

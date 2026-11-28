@@ -67,3 +67,7 @@
 - Switched figure settings to a draft/commit workflow independent of the selected figure. Native text measurement sets compact tab stops in one annotation. Right-arrow legend rows are ordered by curve endpoint height.
 - Passed 20 figure, 21 axis and 3 reopen checks in Igor 9.05. The right and top arrow samples were visually checked after PNG export. A private copy of a legacy archived graph reopened using the shared settings.
 - Validated the current desktop Experiment before replacement, with 276 existing records and 1,284 field groups unchanged. Reopened in a separate process and confirmed maximized graph overlay. Kept the original bytes as the v2.4.0 backup.
+
+## 2026-11-28 旧版整理
+
+利用者の旧版全削除の指示により、現行v2.5.0の読み込みを実機で確認し、旧MHリリースとbaseline_v2.1.2を整理。現行ExperimentとIPFのハッシュは一致し、別プロセスのパネル起動はRTE0。旧ソースはGit履歴から取得可能。
