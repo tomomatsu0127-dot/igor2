@@ -1,3 +1,10 @@
+# 旧版整理 — 2026-11-28 JST
+
+管理版 1.20.3。整理ブランチ codex/cleanup-xrd-old-20261128。現行XRD v1.4.5のIPF変更なし。
+- 利用者の依頼で旧版プログラム・配布・番号付きExperiment・更新時バックアップと旧版復旧コピーを整理。MHの旧版と、このチェックアウトの旧XRDリリースを含む158件（18,763ファイル、26,888,908,634 bytes）を全件ごみ箱で確認。
+- 現行の手動保存・最新自動保存QSとMHを独立Igorで再読込し、作図・操作パネルがRTE0。現行Experiment・IPF・ショートカット117件はSHA-256一致。使用中のIgorは継続。
+- 旧ソースは整理前コミットfd599beca3e075c2781ddc5d864792540864f229から取得可能。個別一覧と照合結果はDesktop/Igor2_XRD/旧版整理記録_20261128.mdと非公開scratch/cleanup_20261128に記録。
+
 # WORK_STATUS — v1.4.5 / 2026-11-27 JST
 
 管理版 1.20.2。実装・検証・配布・Desktop適用完了。main未統合。ブランチ codex/xrd-v1.4.5。開始 226e84fd3fdef31d56d30fffffb3f4a97fae8ba0。実装先 xrd_workbench_v1.4.5。
