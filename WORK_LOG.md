@@ -443,3 +443,6 @@ Base a6578b4. xrd_v44 enforces 720x440 and scale 1..2. xrd_ui110 resets scales b
 
 ## v1.5.1 / 2026-12-21 / codex/xrd-v1.5.1
 Base a6578b4. xrd_workbench_v1.5.1 implements two-way scaling, Windows workspace monitoring, manual fit and auxiliary scroll fallback. No analysis/schema changes. 60 includes and 528 geometry checks passed. Private QS copy verified outside Git. Igor activation blocked by registry access. Native compile, UI and save/reopen pending per TEST_RESULTS_v1.5.1.md. Keep off main.
+
+## v1.5.2 / 2026-12-21 / codex/xrd-v1.5.2
+Base 63575fb. Reported flow-control mismatch in XRD150_ChangeFolder. Fixed all three unsupported while/endwhile loops in xrd_folders150.ipf, preserved v1.5.1 UI sizing. 60 IPF, 2419 blocks and 528 geometry cases passed static checks. Native startup timed out; compile/F6/reopen pending. No schema change.
