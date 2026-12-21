@@ -1,3 +1,5 @@
+## v1.5.1 / 2026-12-21 / codex/xrd-v1.5.1 WIP
+Base a6578b4. xrd_v44 enforces 720x440 and scale 1..2. xrd_ui110 resets scales below 1. Parent workspace changes can bypass child resize. Scope: Workbench tabs, workspace fit, auxiliary viewport limits. Native testing pending.
 # WORK_STATUS — v1.5.0 / 2026-12-14 JST
 
 - 管理版 1.21.0。作業ブランチ `codex/xrd-v1.5.0`、開始 `7168b9f3163a759ae949e454424b812719d512b2`。現行プログラムの基準 `fd599beca3e075c2781ddc5d864792540864f229`（v1.4.5）。対象は `xrd_workbench_v1.5.0/` と非公開のQS実験コピー。
@@ -351,4 +353,5 @@
 - 検証手順の事故: 接続確認失敗時に既存Igorへ終了要求を送った。利用者へ告知・謝罪済み。その後、開始時と同じPID39124・起動日時のIgorが稼働中と確認した。原本上書きなし、未保存内容は未確認。以後の停止はこの実行で作成したPIDのみに限定。
 - 次: 利用者は旧PXP/IPFを保持して別名PXPで新版へ切替え。今後の変更は本ブランチの最新SHAから再開。実データ・全DPI・長時間の確認は別途行う。
 - 未確認: 利用者の実.pxp、全DPI・実マウス操作、長時間連続運転。
+
 

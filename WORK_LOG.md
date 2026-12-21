@@ -437,3 +437,6 @@ Igor 9.05で31項目合格。実験コピーの再起動後も科学データ差
 - 新規作図とライブ比較の組成表示を調整。試料フォルダはプロジェクト内の整理用メタデータとして保持し、移動時にWaveパスやUIDを変更しない。
 - 試料管理・作図選択・比較選択の不要な再走査と再描画を削減。実QSで完了済み60件の取引のTextCopiesを集計し、履歴や実行前バックアップを維持しながら稼働時に一時コピーを解放する処理を追加。
 - 本体および回帰試験の相対includeを確認。Igor Pro 9.05のLicense Activation Errorでコンパイル・実機試験は未確認。mainへの反映と既存ファイルの差し替えは行っていない。
+
+## v1.5.1 / 2026-12-21 / codex/xrd-v1.5.1 WIP
+Base a6578b4. xrd_v44 enforces 720x440 and scale 1..2. xrd_ui110 resets scales below 1. Parent workspace changes can bypass child resize. Scope: Workbench tabs, workspace fit, auxiliary viewport limits. Native testing pending.
