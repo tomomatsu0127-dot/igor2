@@ -440,3 +440,6 @@ Igor 9.05で31項目合格。実験コピーの再起動後も科学データ差
 
 ## v1.5.1 / 2026-12-21 / codex/xrd-v1.5.1 WIP
 Base a6578b4. xrd_v44 enforces 720x440 and scale 1..2. xrd_ui110 resets scales below 1. Parent workspace changes can bypass child resize. Scope: Workbench tabs, workspace fit, auxiliary viewport limits. Native testing pending.
+
+## v1.5.1 / 2026-12-21 / codex/xrd-v1.5.1
+Base a6578b4. xrd_workbench_v1.5.1 implements two-way scaling, Windows workspace monitoring, manual fit and auxiliary scroll fallback. No analysis/schema changes. 60 includes and 528 geometry checks passed. Private QS copy verified outside Git. Igor activation blocked by registry access. Native compile, UI and save/reopen pending per TEST_RESULTS_v1.5.1.md. Keep off main.
