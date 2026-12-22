@@ -719,6 +719,12 @@ Function XRD_PlotDrawRecipe(recipe,preserveNative)
     Variable alpha=XRD143_PlotAlpha(recipe)
     String folder,trace,visualOrder=StrVarOrDefault(recipe+":visualOrder81","")
     Variable savedIndex
+    // Export copies can render only the requested composition range.
+    if(cmpstr(recipe,XRD_PlotRoot()+":Export153")==0)
+        visualOrder=StrVarOrDefault(recipe+":exportOrder154",visualOrder)
+        n=ItemsInList(visualOrder)
+        upper=XRD143_PlotUpper(recipe,n,spacing)
+    endif
     for(i=0;i<n;i+=1)
         savedIndex=i
         if(ItemsInList(visualOrder)==n)

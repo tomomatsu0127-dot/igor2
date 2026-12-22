@@ -377,3 +377,5 @@ Base a6578b4. xrd_v44 enforces 720x440 and scale 1..2. xrd_ui110 resets scales b
 
 
 
+
+2026-12-22 JST v1.5.4: strict export-only range -0.1..0.4; normalize numeric/legacy labels, force compact first-label x =, skip unknown/out-of-range; preserve existing source data/order. Native Igor 9.05 compile and actual Plot1 export returned 0; visual render shows x = -0.1, 0, 0.2, 0.4. Previous batch finished (137/140 success); 141 old trial/batch folders trashed, 2 earlier folders preserved. Corrected batch restarted at 16:45 JST; first recipe verified 18 PNGs, duplicate test folder trashed. Full batch completion, cancellation runtime test, installed deployment and PXP compatibility pending.

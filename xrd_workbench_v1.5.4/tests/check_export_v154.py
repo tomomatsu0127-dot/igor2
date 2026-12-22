@@ -41,3 +41,23 @@ for base in (0,1,6,10,40,72):
 assert min(72,max(6,1.2*5+2))==8
 assert min(72,max(9,1.2*7.5+2))==11
 print("PASS size-aware marker clearance for 36 combinations (static/model)")
+
+assert 'Variable/G $(temp+":compactLabels150")=1' in s
+assert 'x< -0.1000001 || x>0.4000001' in s
+assert 'String/G $(temp+":exportOrder154")=exportOrder' in s
+assert 'n=ItemsInList(visualOrder)' in (r/'xrd_plotworkspace.ipf').read_text(encoding='utf-8')
+assert 'String value=XRD154_CompositionText(label)' in (r/'xrd_figure143.ipf').read_text(encoding='utf-8')
+print("PASS forced compact label and export-only composition range controls (static)")
+
+# Match archived label forms found in saved recipes.
+pattern=r'^(?:[0-9]+[ \t]*/[ \t]*)?(?:(?:[xX][ \t]*)?=[ \t]*)?([+-]?[ \t]*(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?)$'
+for label,expected in [('x=-0.1',-0.1),('0',0),('0.4',0.4),('057 / x=0.4',0.4),('=0.2',0.2),('x=0.5',0.5),(' x = -0.1',-0.1),('seto',None),('takemoto',None)]:
+    match=re.fullmatch(pattern,label.strip())
+    assert (float(match.group(1).replace(' ','')) if match else None)==expected
+print("PASS nine archived label forms (model)")
+
+assert 'if(numtype(x)!=0 || x< -0.1000001 || x>0.4000001)' in s
+assert 'elseif(status==-2)' in s and 'canceled=1' in s
+assert 'aborted=(V_AbortCode!=-4)' in s
+assert 'AbortOnValue isExport && aborted,15401' in m145
+print("PASS strict confirmed-composition filtering and cancellation path (static)")

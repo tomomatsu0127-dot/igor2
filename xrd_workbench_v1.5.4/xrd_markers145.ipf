@@ -76,7 +76,7 @@ Function XRD145_ApplyMarkerOffset(win)
         return 0
     endif
     SetWindow $win userdata(XRDMarkerBusy145)="1"
-    Variable error=0
+    Variable error=0,aborted=0
     try
         DoUpdate/W=$win
         GetWindow $win psize
@@ -114,9 +114,11 @@ Function XRD145_ApplyMarkerOffset(win)
             SetWindow $win hook(XRDMarker145)=XRD145_MarkerHook
         endif
     catch
+        aborted=(V_AbortCode!=-4)
         error=GetRTError(1)
     endtry
     SetWindow $win userdata(XRDMarkerBusy145)="0"
+    AbortOnValue isExport && aborted,15401
     return -error
 End
 

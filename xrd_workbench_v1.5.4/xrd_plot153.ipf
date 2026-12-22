@@ -11,15 +11,82 @@ Function XRD153_ExportDefaults()
     return 0
 End
 
-Function XRD153_Composition(label)
+// Accept numeric-only, plain x=, and previously formatted Igor composition labels.
+Function/S XRD154_CompositionText(label)
     String label
     String val=""
-    label=ReplaceString("−",TrimString(label),"-")
-    SplitString/E="^(?:[xX][ \\t]*=[ \\t]*)?([+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?)$" label,val
+    label=ReplaceString("\\f02",label,"")
+    label=ReplaceString("\\f00",label,"")
+    label=ReplaceString("−",ReplaceString("－",TrimString(label),"-"),"-")
+    SplitString/E="^(?:[0-9]+[ \\t]*/[ \\t]*)?(?:(?:[xX][ \\t]*)?=[ \\t]*)?([+-]?[ \\t]*(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?)$" label,val
     if(V_flag!=1)
+        return ""
+    endif
+    return ReplaceString(" ",ReplaceString(num2char(9),val,""),"")
+End
+
+Function XRD153_Composition(label)
+    String label
+    String val=XRD154_CompositionText(label)
+    if(!strlen(val))
         return NaN
     endif
     return str2num(val)
+End
+
+// Use a numeric saved label when present, otherwise resolve the measurement's
+// composition from its stable UID. Never infer composition from a sample number.
+Function/S XRD154_ExportSampleLabel(recipe,index)
+    String recipe
+    Variable index
+    Wave/T/Z labels=$(recipe+":sourceLabels"),uids=$(recipe+":sourceUIDs")
+    if(!WaveExists(labels) || index<0 || index>=numpnts(labels))
+        return ""
+    endif
+    String label=XRD154_CompositionText(labels[index]),path
+    if(strlen(label))
+        return label
+    endif
+    if(WaveExists(uids) && index<numpnts(uids))
+        path=XRD80_ResolveMeasurement(uids[index])
+        if(strlen(path) && DataFolderExists(path))
+            label=XRD154_CompositionText(StrVarOrDefault(path+":composition",""))
+            if(!strlen(label))
+                label=XRD154_CompositionText(StrVarOrDefault(path+":conditionLabel",""))
+            endif
+        endif
+    endif
+    return label
+End
+
+// Only render samples with confirmed compositions within the requested range.
+// Original snapshot data and visual order remain intact.
+Function/S XRD154_ExportOrder(recipe)
+    String recipe
+    Wave/T/Z labels=$(recipe+":sourceLabels")
+    if(!WaveExists(labels))
+        return ""
+    endif
+    String oldOrder=StrVarOrDefault(recipe+":visualOrder81",""),order="",token
+    Variable n=numpnts(labels),i,index,x
+    for(i=0;i<n;i+=1)
+        index=i
+        if(ItemsInList(oldOrder)==n)
+            index=str2num(StringFromList(i,oldOrder))
+        endif
+        if(numtype(index) || index<0 || index>=n || index!=round(index))
+            continue
+        endif
+        x=XRD153_Composition(XRD154_ExportSampleLabel(recipe,index))
+        if(numtype(x)!=0 || x< -0.1000001 || x>0.4000001)
+            continue
+        endif
+        token=num2istr(index)
+        if(WhichListItem(token,order)<0)
+            order+=token+";"
+        endif
+    endfor
+    return order
 End
 
 Function XRD153_SortDraft(direction)
@@ -261,10 +328,15 @@ Function XRD153_ExportSet(recipe,[quiet])
         Print "XRD: 自動保存先が未指定です。図自体は保存されています。"
         return -1
     endif
+    String exportOrder=XRD154_ExportOrder(recipe)
+    if(!ItemsInList(exportOrder))
+        Print "XRD: no samples in requested composition range; skipped."
+        return 1
+    endif
     PathInfo XRDCloud153
     String base=S_path,stem=StrVarOrDefault(recipe+":displayName","XRD"),folder,tag
     String invalid="\\/:*?"+num2char(34)+"<>|"
-    Variable j,i,err=0,n=0,attempt,large,withLegend,legendCount=0,hasPhases=0
+    Variable j,i,err=0,n=0,attempt,large,withLegend,legendCount=0,hasPhases=0,aborted=0
     for(j=0;j<strlen(invalid);j+=1)
         stem=ReplaceString(invalid[j,j],stem,"_")
     endfor
@@ -303,6 +375,12 @@ Function XRD153_ExportSet(recipe,[quiet])
     DuplicateDataFolder $recipe,$temp
     String/G $(temp+":plotUID")="Export153"
     Variable/G $(temp+":autoSync143")=0
+    Variable/G $(temp+":compactLabels150")=1
+    String/G $(temp+":exportOrder154")=exportOrder
+    Wave/T exportLabels=$(temp+":sourceLabels")
+    for(j=0;j<numpnts(exportLabels);j+=1)
+        exportLabels[j]=XRD154_ExportSampleLabel(recipe,j)
+    endfor
     Variable baseOffset=NumVarOrDefault(recipe+":markerOffset145",6),baseFont=NumVarOrDefault(recipe+":legendFont",24),baseColumns=NumVarOrDefault(recipe+":legendColumns",2)
     String names="01_square;02_portrait_3x4;03_landscape_4x3;04_slide_3columns",variant,legendTag,markerTag,legendWin=win+"_Legend"
     Make/FREE/D/N=4 widths={480,420,560,330},heights={480,560,420,550}
@@ -357,6 +435,8 @@ Function XRD153_ExportSet(recipe,[quiet])
             endfor
         endfor
     catch
+        // User abort is not a failed figure: stop the outer batch as well.
+        aborted=(V_AbortCode!=-4)
         err=GetRTError(1)
     endtry
     DoWindow/K $(win+"_Legend")
@@ -364,6 +444,10 @@ Function XRD153_ExportSet(recipe,[quiet])
     KillDataFolder/Z $temp
     if(WinType(source))
         DoWindow/F $source
+    endif
+    if(aborted)
+        Print "XRD: export canceled by user."
+        return -2
     endif
     if(err || n!=16 || (hasPhases && legendCount!=2))
         Print "XRD: PNG出力が途中で終了しました。書き出したファイルをご確認ください。凡例が多い場合は図の凡例設定を調整してください。"
@@ -387,7 +471,7 @@ Function XRD154_ExportAll([quiet])
         quiet=0
     endif
     String plots=XRD_PlotRoot()+":Plots",name,recipe,names="",failed="",front=WinName(0,1)
-    Variable i=0,ok=0,err=0
+    Variable i=0,ok=0,err=0,skipped=0,status,canceled=0
     do
         name=GetIndexedObjName(plots,4,i)
         if(!strlen(name))
@@ -407,8 +491,14 @@ Function XRD154_ExportAll([quiet])
         name=StringFromList(i,names)
         recipe=plots+":"+name
         Print "XRD: 一括出力 "+num2istr(i+1)+"/"+num2istr(ItemsInList(names))+" "+StrVarOrDefault(recipe+":displayName",name)
-        if(XRD153_ExportSet(recipe,quiet=1)==0)
+        status=XRD153_ExportSet(recipe,quiet=1)
+        if(status==0)
             ok+=1
+        elseif(status==1)
+            skipped+=1
+        elseif(status==-2)
+            canceled=1
+            break
         else
             err+=1
             failed+=StrVarOrDefault(recipe+":displayName",name)+";"
@@ -417,13 +507,19 @@ Function XRD154_ExportAll([quiet])
     if(strlen(front) && WinType(front))
         DoWindow/F $front
     endif
-    String result="一括出力：成功 "+num2istr(ok)+" / "+num2istr(ItemsInList(names))+"、失敗 "+num2istr(err)
+    String result="一括出力：成功 "+num2istr(ok)+" / "+num2istr(ItemsInList(names))+"、対象外 "+num2istr(skipped)+"、失敗 "+num2istr(err)
+    if(canceled)
+        result+=" / canceled"
+    endif
     Print "XRD: "+result
     if(err)
         Print "XRD: 未完了の図："+failed
     endif
     if(!quiet)
         DoAlert 0,result+SelectString(err>0,"","。詳細は履歴を確認してください。")
+    endif
+    if(canceled)
+        return -2
     endif
     return -err
 End

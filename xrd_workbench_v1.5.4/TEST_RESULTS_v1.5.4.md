@@ -7,3 +7,6 @@
 ### Size-aware marker clearance amendment
 - PASS static flow (61 IPF, 2505 blocks) and 36 numerical cases; default 5 -> 8 pt minimum and 7.5 -> 11 pt minimum.
 - Pending native compilation/render, revised batch export, and verification of nearby peaks/axis clipping. Already running earlier batch uses pre-amendment runtime.
+
+### Composition range and cancellation amendment
+- PASS static 61 IPF/2524 blocks, 528 geometry, 36 marker, 9 label cases. Native main compile PASS, composition parser 057 / x=0.4 -> 0.4, first label x = 0, actual Plot1 export returned 0; visual check shows x = -0.1, 0, 0.2, 0.4. First corrected batch folder verified 18 PNGs. Full batch completion and direct user-abort test pending.

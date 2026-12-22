@@ -231,9 +231,8 @@ End
 Function/S XRD150_RankLabel(label,rank)
     String label
     Variable rank
-    String value=""
-    SplitString/E="^[xX][ \\t]*=[ \\t]*([+−-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+−-]?[0-9]+)?)$" label,value
-    if(V_flag!=1)
+    String value=XRD154_CompositionText(label)
+    if(!strlen(value))
         return XRD132_CompositionLabel(label)
     endif
     value=ReplaceString("-",value,"−")
@@ -250,10 +249,14 @@ Function/S XRD150_RecipeLabel(recipe,label,rank)
         Variable prior=0,j,idx
         Wave/T/Z labels=$(recipe+":sourceLabels")
         String order=StrVarOrDefault(recipe+":visualOrder81","")
+        Variable exportCopy=cmpstr(recipe,XRD_PlotRoot()+":Export153")==0
+        if(exportCopy)
+            order=StrVarOrDefault(recipe+":exportOrder154",order)
+        endif
         if(WaveExists(labels))
             for(j=0;j<min(rank,numpnts(labels));j+=1)
                 idx=j
-                if(ItemsInList(order)==numpnts(labels))
+                if(exportCopy || ItemsInList(order)==numpnts(labels))
                     idx=str2num(StringFromList(j,order))
                 endif
                 if(numtype(idx)==0 && idx>=0 && idx<numpnts(labels))
