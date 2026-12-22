@@ -303,7 +303,7 @@ Function XRD153_ExportSet(recipe,[quiet])
     DuplicateDataFolder $recipe,$temp
     String/G $(temp+":plotUID")="Export153"
     Variable/G $(temp+":autoSync143")=0
-    Variable baseOffset=NumVarOrDefault(recipe+":markerOffset145",0),baseFont=NumVarOrDefault(recipe+":legendFont",24),baseColumns=NumVarOrDefault(recipe+":legendColumns",2)
+    Variable baseOffset=NumVarOrDefault(recipe+":markerOffset145",6),baseFont=NumVarOrDefault(recipe+":legendFont",24),baseColumns=NumVarOrDefault(recipe+":legendColumns",2)
     String names="01_square;02_portrait_3x4;03_landscape_4x3;04_slide_3columns",variant,legendTag,markerTag,legendWin=win+"_Legend"
     Make/FREE/D/N=4 widths={480,420,560,330},heights={480,560,420,550}
     try
@@ -315,9 +315,9 @@ Function XRD153_ExportSet(recipe,[quiet])
                     Variable/G $(temp+":legendSeparate")=1-withLegend
                     Variable/G $(temp+":legendColumns")=baseColumns,$(temp+":legendFont")=baseFont
                     Variable/G $(temp+":width")=widths[i],$(temp+":height")=heights[i]
-                    if(NumVarOrDefault(recipe+":markerOffset145",-1)>=0)
-                        Variable/G $(temp+":markerOffset145")=min(72,baseOffset*SelectNumber(large,1,1.5))
-                    endif
+                    // Always supply an offset in export copies, including legacy recipes.
+                    Variable/G $(temp+":markerOffset145")=min(72,max(0,baseOffset)*SelectNumber(large,1,1.5))
+                    Variable/G $(temp+":exportLarge154")=large
                     if(XRD_PlotDrawRecipe(temp,0)!=0)
                         err=1
                         break

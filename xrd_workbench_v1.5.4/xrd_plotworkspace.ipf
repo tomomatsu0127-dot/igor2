@@ -235,7 +235,7 @@ Function XRD_PlotWorkspace()
     Button cloudExport153,pos={540,535},size={200,24},title="選択図を全形式で出力",proc=XRD153_PlotButton
     Button cloudExportAll154,pos={750,535},size={200,24},title="全保存図を一括出力",proc=XRD153_PlotButton
     XRD110_PlotControls()
-    SetVariable markerOffset145,pos={15,597},size={440,24},title="マーカーを上に移動 (pt)",limits={0,72,0.5},value=$(base+":markerOffset145"),proc=XRD81_PlotSetting
+    SetVariable markerOffset145,pos={15,597},size={440,24},title="マーカーの最小上方移動 (pt)",limits={0,72,0.5},value=$(base+":markerOffset145"),proc=XRD81_PlotSetting
     Button markerDefault145,pos={710,597},size={240,24},title="この値を新しい図の初期値に",proc=XRD145_DefaultButton
     SetVariable opacity143,pos={485,597},size={210,24},title="重ね描きの濃さ (%)",limits={10,100,5},value=$(base+":opacity143"),proc=XRD81_PlotSetting
     XRD_PlotDetailControls()

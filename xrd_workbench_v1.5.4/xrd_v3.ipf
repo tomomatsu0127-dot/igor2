@@ -172,6 +172,8 @@ Function XRD_RefreshStyles()
                 XRD_ApplyPhaseStyle(win,trace,refIndex)
             endif
         endfor
+        // Recalculate clearance immediately for saved figure markers.
+        XRD145_ApplyMarkerOffset(win)
         // Native legend symbols follow trace style automatically. Do not
         // rebuild text/layout here and overwrite the user's manual formatting.
     endfor

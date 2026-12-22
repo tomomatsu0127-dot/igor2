@@ -1,3 +1,7 @@
+## v1.5.4 marker clearance amendment / 2026-12-22 JST
+- Per-phase marker clearance scales with marker size (min 1.2*size + 2 pt), existing larger offsets retained; export older recipes get offset too. Static tests PASS.
+- Earlier batch still running with old compiled runtime; new native compile and re-export pending. No original changes.
+
 ## v1.5.4 / 2026-12-22 JST / codex/xrd-v1.5.4 (WIP checkpoint)
 - Base GitHub v1.5.3 af5c9c35. Main Igor 9.05 compile PASS. 140 saved plot recipes in private copy.
 - 16 PNG figure variants + two separate legend variants; default marker 5, large marker 1.5x; batch export button/menu. Static checks PASS.

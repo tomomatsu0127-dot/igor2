@@ -16,7 +16,7 @@ End
 
 Function XRD145_DefaultUI()
     Variable points=NumVarOrDefault(XRD143_FigureDefaults()+":markerOffset145",6)
-    Prompt points,"曲線から上への距離 (pt、0で頂点上)"
+    Prompt points,"曲線から上への最小距離 (pt、0で頂点上)"
     DoPrompt "新しい図のマーカー位置の初期値",points
     if(V_flag)
         return 0
@@ -36,6 +36,28 @@ Function XRD145_DefaultButton(ba) : ButtonControl
         endif
     endif
     return 0
+End
+
+// Marker extent plus a visible safety gap, measured in graph points.
+Function XRD154_MarkerClearance(points,size,forceClearance)
+    Variable points,size,forceClearance
+    // Explicit zero retains the legacy apex position in the interactive graph.
+    // Exports always use clearance, even for recipes saved before offsets existed.
+    if(!forceClearance && points==0)
+        return 0
+    endif
+    return min(72,max(points,1.2*size+2))
+End
+
+Function XRD154_TraceClearance(win,trace,points,large,isExport)
+    String win,trace
+    Variable points,large,isExport
+    Variable index=str2num(GetUserData(win,"","Ref_"+trace)),size=5
+    if(numtype(index)==0 && index>0)
+        size=XRD81_MarkerSize(XRD_StyleIndex(index))
+    endif
+    size=XRD154_ExportMarkerSize(size,large)
+    return XRD154_MarkerClearance(points,size,isExport)
 End
 
 Function XRD145_ApplyMarkerOffset(win)
@@ -60,18 +82,29 @@ Function XRD145_ApplyMarkerOffset(win)
         GetWindow $win psize
         Variable height=V_bottom-V_top
         GetAxis/W=$win/Q left
-        Variable low=V_min,high=V_max,delta=points*(high-low)/max(1,height),factor=0
+        Variable low=V_min,high=V_max,delta,factor,clearance,i
         Variable logarithmic=strsearch(AxisInfo(win,"left"),"log(x)=1;",0)>=0
-        if(logarithmic && low>0 && high>0)
-            factor=10^(points*log(high/low)/max(1,height))
-            delta=0
-        endif
+        Variable large=isExport && NumVarOrDefault(recipe+":exportLarge154",0)
         String traces=TraceNameList(win,";",1),trace,signature=num2str(points)+"|"+XRD_ExactNumber(low)+"|"+XRD_ExactNumber(high)+"|"+XRD_ExactNumber(height)+"|"+num2istr(logarithmic)+"|"+traces
+        // Include effective per-trace clearance in the cache key so a style
+        // change immediately triggers placement recalculation.
+        for(i=0;i<ItemsInList(traces);i+=1)
+            trace=StringFromList(i,traces)
+            if(strlen(GetUserData(win,"","XRDPhaseSnapshot129_"+trace)))
+                signature+="|"+XRD_ExactNumber(XRD154_TraceClearance(win,trace,points,large,isExport))
+            endif
+        endfor
         if(cmpstr(GetUserData(win,"","XRDMarkerGeometry145"),signature)!=0)
-            Variable i
             for(i=0;i<ItemsInList(traces);i+=1)
                 trace=StringFromList(i,traces)
                 if(strlen(GetUserData(win,"","XRDPhaseSnapshot129_"+trace)))
+                    clearance=XRD154_TraceClearance(win,trace,points,large,isExport)
+                    delta=clearance*(high-low)/max(1,height)
+                    factor=0
+                    if(logarithmic && low>0 && high>0)
+                        factor=10^(clearance*log(high/low)/max(1,height))
+                        delta=0
+                    endif
                     ModifyGraph/W=$win offset($trace)={0,delta},muloffset($trace)={0,factor}
                 endif
             endfor

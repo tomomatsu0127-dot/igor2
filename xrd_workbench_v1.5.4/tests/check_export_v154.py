@@ -24,3 +24,20 @@ assert 'GetIndexedObjName(plots,4,i)' in s
 assert 'XRD153_ExportSet(recipe,quiet=1)' in s
 assert 'cloudExportAll154' in (r/'xrd_plotworkspace.ipf').read_text(encoding='utf-8')
 print("PASS saved-recipe batch enumeration and UI callback (static)")
+
+# Clearance is measured in points and follows marker size on both linear/subplot geometries.
+m145=(r/'xrd_markers145.ipf').read_text(encoding='utf-8')
+assert 'return min(72,max(points,1.2*size+2))' in m145
+assert 'signature+="|"+XRD_ExactNumber(XRD154_TraceClearance(' in m145
+assert 'clearance*(high-low)/max(1,height)' in m145
+assert 'clearance*log(high/low)/max(1,height)' in m145
+assert 'baseOffset=NumVarOrDefault(recipe+":markerOffset145",6)' in s
+assert 'Variable/G $(temp+":exportLarge154")=large' in s
+for base in (0,1,6,10,40,72):
+    for size in (1,3,5,7.5,12,20):
+        normal=min(72,max(base,1.2*size+2))
+        large=min(72,max(min(72,base*1.5),1.2*min(20,size*1.5)+2))
+        assert normal>=size+2-1e-9 and large>=normal
+assert min(72,max(6,1.2*5+2))==8
+assert min(72,max(9,1.2*7.5+2))==11
+print("PASS size-aware marker clearance for 36 combinations (static/model)")
