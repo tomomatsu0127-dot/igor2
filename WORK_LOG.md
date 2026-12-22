@@ -453,3 +453,5 @@ Base 63575fb. Reported flow-control mismatch in XRD150_ChangeFolder. Fixed all t
 - Static validation: 61 reachable IPF, 2467 flow-control blocks, 528 layout model cases passed. Existing five PNG files inspected for dimensions and 300 dpi; sizes match intended aspect ratios. No research data/images in Git.
 - Native retry: isolated Igor startup timed out after 35 s with no fresh history log. Compile, interaction, Google Drive actual sync, and private PXP save/reopen semantic compatibility remain unconfirmed. Do not merge to main. Installed PXP differs from original candidate; do not overwrite it or treat a payload count as compatibility evidence.
 - Next: compile in isolated Igor 9.05, check selection/order/compact labels, redraw and exports, verify saved-data compatibility on copies, then decide release. See `TEST_RESULTS_v1.5.3.md` and `UPDATE_v1.5.3.md`.
+
+2026-12-22 JST v1.5.4: implemented batch export and marker variants, static checks and native main compilation passed, 140 saved plot recipes found in isolated copy. Export and compatibility pending.
