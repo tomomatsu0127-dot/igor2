@@ -1,3 +1,10 @@
+## v1.5.3 / 2026-12-22 JST / codex/xrd-v1.5.3 (WIP checkpoint)
+- Base: GitHub v1.5.2 `ac3c1f5bc0ac8d06c6f3eca0b63b7f6e275bdaa6`; its tree equals previous local `6692cd0`. Release: `xrd_workbench_v1.5.3/`.
+- Recovered prior work: plot-draft project selection/clear, numeric x sorting, optional compact labels, plot workspace layout, automatic/explicit four-size PNG plus separate legend export. Existing installed runtime and workspace candidate are byte-identical for all 61 main IPF files.
+- Static validation: 61 reachable IPF, 2467 flow-control blocks, 528 layout model cases passed. Existing five PNG files inspected for dimensions and 300 dpi; sizes match intended aspect ratios. No research data/images in Git.
+- Native retry: isolated Igor startup timed out after 35 s with no fresh history log. Compile, interaction, Google Drive actual sync, and private PXP save/reopen semantic compatibility remain unconfirmed. Do not merge to main. Installed PXP differs from original candidate; do not overwrite it or treat a payload count as compatibility evidence.
+- Next: compile in isolated Igor 9.05, check selection/order/compact labels, redraw and exports, verify saved-data compatibility on copies, then decide release. See `TEST_RESULTS_v1.5.3.md` and `UPDATE_v1.5.3.md`.
+
 ## v1.5.2 / 2026-12-21 / codex/xrd-v1.5.2
 Base 63575fb. Reported flow-control mismatch in XRD150_ChangeFolder. Fixed all three unsupported while/endwhile loops in xrd_folders150.ipf, preserved v1.5.1 UI sizing. 60 IPF, 2419 blocks and 528 geometry cases passed static checks. Native startup timed out; compile/F6/reopen pending. No schema change.
 ## v1.5.1 / 2026-12-21 / codex/xrd-v1.5.1
