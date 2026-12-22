@@ -455,3 +455,5 @@ Base 63575fb. Reported flow-control mismatch in XRD150_ChangeFolder. Fixed all t
 - Next: compile in isolated Igor 9.05, check selection/order/compact labels, redraw and exports, verify saved-data compatibility on copies, then decide release. See `TEST_RESULTS_v1.5.3.md` and `UPDATE_v1.5.3.md`.
 
 2026-12-22 JST v1.5.4: implemented batch export and marker variants, static checks and native main compilation passed, 140 saved plot recipes found in isolated copy. Export and compatibility pending.
+
+2026-12-22 JST v1.5.4: GUI native actual recipe export returned 0; trial and first batch recipe each verified 18 PNGs in Drive. Batch started for 140 recipes; 14 batch folders observed at 16:17 JST. Full semantic TSV aborted to prioritize export. Original PXP hash unchanged. Batch completion and install remain pending.

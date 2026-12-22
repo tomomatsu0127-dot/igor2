@@ -1,7 +1,7 @@
 ## v1.5.4 / 2026-12-22 JST / codex/xrd-v1.5.4 (WIP checkpoint)
 - Base GitHub v1.5.3 af5c9c35. Main Igor 9.05 compile PASS. 140 saved plot recipes in private copy.
 - 16 PNG figure variants + two separate legend variants; default marker 5, large marker 1.5x; batch export button/menu. Static checks PASS.
-- Native data/export verification in progress; original PXP unchanged, no main merge.
+- Native actual-recipe export PASS (18 PNG confirmed in Drive); batch running in isolated GUI (140 recipes, 14 folders observed at 16:17 JST). Source PXP hash unchanged. Full semantic TSV stopped (incomplete), save/reopen and installation pending; no main merge.
 
 ## v1.5.3 / 2026-12-22 JST / codex/xrd-v1.5.3 (WIP checkpoint)
 - Base: GitHub v1.5.2 `ac3c1f5bc0ac8d06c6f3eca0b63b7f6e275bdaa6`; its tree equals previous local `6692cd0`. Release: `xrd_workbench_v1.5.3/`.
